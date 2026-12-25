@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>para mi persona favorita</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <article class="letter-card">
+      <p class="eyebrow">For Tasya · Sempro Day</p>
+      <h1>semprotulation, caaaaa..</h1>
+
+      <div class="milestone" aria-label="Progres studi">
+        <span class="milestone-step is-done">Sempro · Done</span>
+        <span class="milestone-line" aria-hidden="true"></span>
+        <span class="milestone-step is-next">Next: Skripsi</span>
+      </div>
+
+      <div class="music-player" aria-label="Pemutar lagu">
+        <div class="music-main">
+          <button id="playBtn" class="play-btn" type="button" aria-pressed="false">
+            ▶ Putar Lagu
+          </button>
+
+          <div class="eq" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="track-info">
+            <span class="track-title">my love mine all mine — mitski</span>
+            <span id="trackStatus" class="track-status">Dijeda</span>
+          </div>
+
+          <button
+            id="toggleReasonBtn"
+            class="reason-toggle is-hidden"
+            type="button"
+            aria-expanded="false"
+            aria-controls="songReasonWrap"
+          >
+            Lihat alasan
+          </button>
+        </div>
+
+        <div id="songReasonWrap" class="reason-collapse" aria-hidden="true">
+          <div class="song-reason">
+            <p class="song-reason-text">
+              aku pilih lagu ini karena tiap denger, hal pertama yang kepikiran itu kamu, entah kenapa melekat banget. sebenernya ada satu lagi, penjaga hati nadhif, tapi desain web ini lebih masuk ke lagu ini hehe.
+            </p>
+            <button id="hideReasonBtn" class="reason-hide" type="button">
+              Sembunyikan
+            </button>
+          </div>
+        </div>
+
+        <audio id="bgAudio" preload="metadata" loop>
+          <!-- Taruh file MP3 di folder assets/, misal ./assets/lagu.mp3 -->
+          <source src="./assets/lagu.mp3" type="audio/mpeg" />
+        </audio>
+      </div>
+
+      <div class="letter-body">
+        <p>caaaaa,</p>
+        <p>
+          akhirnya beres juga ya semuanya, maap ya dulu aku kayak gitu. maap banget atas
+          keputusan yang dulu aku ambil. maap juga ya pernah buat kamu kecewa.
+        </p>
+        <p>
+          bunga ini aku titip lewat temen kamu karena aku malu, takut bikin suasana jadi enggak
+          enak, dan enggak mau muncul tiba-tiba pas kamu lagi cape capenya beres sempro.
+          semoga kamu lancar-lancar terus ya ke depannya. semoga skripsinya lancar, dan kamu
+          juga sehat serta bahagia terus. dan terlepas dari apa pun yang sedang kamu hadapi
+          nanti, gimana pun kondisi kamu lagi berat atau lagi capek, aku selalu ada di
+          belakang kamu kok caaaa. kalau ada apa-apa, text aku ya kapan pun pasti aku bales 
+          pake nomor yang kemarin aku
+          kirim di DM Instagram yaa caaa. 
+        </p>
+        <p>
+          yeaayyy, akhirnya beres juga sempro juga ya caaa. semangat nanti skripsinya, prouddd of youuuu pokonyaa caa.
+          . selamat ya caaaa. btw kalo bisa nanti kita wfc bareng hehe. semogaa kamuu sukaa bungaa nyaa yaa caaa
+          <p>Browniesss Tasyaaaaaa happyy terusss yaaaa ❤️💚.</p>
+        </p>
+      </div>
+
+      <footer class="letter-footer">
+        <p>just knowing this reached you is enough. rest well, caaaaaa</p>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    const audio = document.getElementById("bgAudio");
+    const btn = document.getElementById("playBtn");
+    const player = document.querySelector(".music-player");
+    const statusText = document.getElementById("trackStatus");
+    const reasonWrap = document.getElementById("songReasonWrap");
+    const toggleReasonBtn = document.getElementById("toggleReasonBtn");
+    const hideReasonBtn = document.getElementById("hideReasonBtn");
+
+    let autoShownOnce = false;
+    let manuallyHidden = false;
+
+    const showReason = () => {
+      reasonWrap.classList.add("is-open");
+      reasonWrap.setAttribute("aria-hidden", "false");
+      toggleReasonBtn.classList.remove("is-hidden");
+      toggleReasonBtn.setAttribute("aria-expanded", "true");
+      toggleReasonBtn.textContent = "Tutup alasan";
+      manuallyHidden = false;
+    };
+
+    const hideReason = (markManual = false) => {
+      reasonWrap.classList.remove("is-open");
+      reasonWrap.setAttribute("aria-hidden", "true");
+      toggleReasonBtn.setAttribute("aria-expanded", "false");
+      toggleReasonBtn.textContent = "Lihat alasan";
+      if (markManual) manuallyHidden = true;
+    };
+
+    const setPlayingUI = (isPlaying) => {
+      player.classList.toggle("is-playing", isPlaying);
+      btn.setAttribute("aria-pressed", String(isPlaying));
+      btn.textContent = isPlaying ? "❚❚ Jeda Lagu" : "▶ Putar Lagu";
+      statusText.textContent = isPlaying ? "Sedang diputar" : "Dijeda";
+    };
+
+    btn.addEventListener("click", async () => {
+      try {
+        if (audio.paused) {
+          await audio.play();
+          setPlayingUI(true);
+          if (!autoShownOnce && !manuallyHidden) {
+            autoShownOnce = true;
+            showReason();
+          }
+        } else {
+          audio.pause();
+          setPlayingUI(false);
+        }
+      } catch {
+        player.classList.remove("is-playing");
+        statusText.textContent = "File audio belum ditemukan / gagal dimuat";
+      }
+    });
+
+    hideReasonBtn.addEventListener("click", () => hideReason(true));
+
+    toggleReasonBtn.addEventListener("click", () => {
+      if (reasonWrap.classList.contains("is-open")) {
+        hideReason(true);
+      } else {
+        showReason();
+      }
+    });
+
+    audio.addEventListener("pause", () => {
+      player.classList.remove("is-playing");
+      btn.setAttribute("aria-pressed", "false");
+      btn.textContent = "▶ Putar Lagu";
+      statusText.textContent = "Dijeda";
+    });
+  </script>
+</body>
+</html>
