@@ -18,7 +18,10 @@
         <span class="milestone-step is-next">Next: Skripsi</span>
       </div>
 
-      
+      <figure class="photo-frame">
+        <img src="./assets/tasya.png" alt="Foto Tasya di hari sempro" loading="lazy" />
+        <figcaption>yeayyy anakk kicil ini sudahh beres semprooo</figcaption>
+      </figure>
 
       <div class="letter-body">
         <p>caaaaa,</p>
@@ -31,7 +34,7 @@
           jadi better bunga ini aku titip lewat temen kamu karena aku juga malu, takut bikin suasana jadi enggak
           enak, dan enggak mau muncul tiba-tiba pas kamu lagi cape capenya beres sempro.
           aku pilih bunga ini soalnya seperti nyaa
-          kamu suka sekalii lily pinkk hehe, sama akuu pilih bunga artificial karena biar ga layu layu caaa biar tahan lamaa bgttt, 
+          kamu suka sekalii lily pinkk hehe, sama akuu pilih bunga artificial karena biar ga layu layu caaa biar tahan lamaa bgttt,
           ibarat kenang kenangan dari akuu ˚˖𓍢ִ໋🌷͙֒✧˚.🎀༘⋆.
           semoga kamu lancar-lancar terus ya ke depannya. semoga skripsinya lancar, dan kamu
           juga sehat serta bahagia terus. dan terlepas dari apa pun yang sedang kamu hadapi
@@ -41,7 +44,7 @@
         </p>
         <p>
           yeaayyy, akhirnya beres juga sempro nya caaa. semangat nanti skripsinyaa, prouddd of youuuu pokonyaa caa.
-          selamat ya caaaa ⚘.ᥫ᭡⋆˚✿˖ . btw kalo bisa nanti kita wfc bareng hehe. semogaa kamuu sukaa bungaa nyaa yaa caaa, simpen terus yaa caa 
+          selamat ya caaaa ⚘.ᥫ᭡⋆˚✿˖ . btw kalo bisa nanti kita wfc bareng hehe. semogaa kamuu sukaa bungaa nyaa yaa caaa, simpen terus yaa caa
           bungaanyaa hehee
         </p>
         <p>Browniesss Tasyaaaaaa happyy terusss yaaaa ⁠♡𐙚⋆°｡⋆♡.</p>
@@ -88,79 +91,9 @@
   </main>
 
   <script>
-    const audio = document.getElementById("bgAudio");
-    const btn = document.getElementById("playBtn");
-    const player = document.querySelector(".music-player");
-    const statusText = document.getElementById("trackStatus");
-    const reasonWrap = document.getElementById("songReasonWrap");
-    const toggleReasonBtn = document.getElementById("toggleReasonBtn");
-    const hideReasonBtn = document.getElementById("hideReasonBtn");
-
     const bonusVideo = document.getElementById("bonusVideo");
     const bonusWrap = document.getElementById("bonusWrap");
     const toggleBonusBtn = document.getElementById("toggleBonusBtn");
-
-    let autoShownOnce = false;
-    let manuallyHidden = false;
-
-    const showReason = () => {
-      reasonWrap?.classList.add("is-open");
-      reasonWrap?.setAttribute("aria-hidden", "false");
-      toggleReasonBtn?.classList.remove("is-hidden");
-      toggleReasonBtn?.setAttribute("aria-expanded", "true");
-      if (toggleReasonBtn) toggleReasonBtn.textContent = "Tutup alasan";
-      manuallyHidden = false;
-    };
-
-    const hideReason = (markManual = false) => {
-      reasonWrap?.classList.remove("is-open");
-      reasonWrap?.setAttribute("aria-hidden", "true");
-      toggleReasonBtn?.setAttribute("aria-expanded", "false");
-      if (toggleReasonBtn) toggleReasonBtn.textContent = "Lihat alasan";
-      if (markManual) manuallyHidden = true;
-    };
-
-    const setPlayingUI = (isPlaying) => {
-      player?.classList.toggle("is-playing", isPlaying);
-      btn?.setAttribute("aria-pressed", String(isPlaying));
-      if (btn) btn.textContent = isPlaying ? "❚❚ Jeda Lagu" : "▶ Putar Lagu";
-      if (statusText) statusText.textContent = isPlaying ? "Sedang diputar" : "Dijeda";
-    };
-
-    btn?.addEventListener("click", async () => {
-      if (!audio) return;
-      try {
-        if (audio.paused) {
-          if (bonusVideo && !bonusVideo.paused) bonusVideo.pause();
-          await audio.play();
-          setPlayingUI(true);
-          if (!autoShownOnce && !manuallyHidden) {
-            autoShownOnce = true;
-            showReason();
-          }
-        } else {
-          audio.pause();
-          setPlayingUI(false);
-        }
-      } catch {
-        player?.classList.remove("is-playing");
-        if (statusText) statusText.textContent = "File audio belum ditemukan / gagal dimuat";
-      }
-    });
-
-    hideReasonBtn?.addEventListener("click", () => hideReason(true));
-
-    toggleReasonBtn?.addEventListener("click", () => {
-      if (reasonWrap?.classList.contains("is-open")) {
-        hideReason(true);
-      } else {
-        showReason();
-      }
-    });
-
-    audio?.addEventListener("pause", () => {
-      setPlayingUI(false);
-    });
 
     const setBonusOpen = (isOpen) => {
       if (!bonusWrap || !toggleBonusBtn) return;
@@ -179,14 +112,6 @@
     toggleBonusBtn?.addEventListener("click", () => {
       const nextState = !bonusWrap?.classList.contains("is-open");
       setBonusOpen(nextState);
-    });
-
-    bonusVideo?.addEventListener("play", () => {
-      if (audio && !audio.paused) {
-        audio.pause();
-        setPlayingUI(false);
-        if (statusText) statusText.textContent = "Dijeda (video diputar)";
-      }
     });
   </script>
 </body>
