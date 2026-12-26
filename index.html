@@ -76,16 +76,49 @@
           semoga kamu lancar-lancar terus ya ke depannya. semoga skripsinya lancar, dan kamu
           juga sehat serta bahagia terus. dan terlepas dari apa pun yang sedang kamu hadapi
           nanti, gimana pun kondisi kamu lagi berat atau lagi capek, aku selalu ada di
-          belakang kamu kok caaaa. kalau ada apa-apa, text aku ya kapan pun pasti aku bales 
-          pake nomor yang kemarin aku
-          kirim di DM Instagram yaa caaa. 
+          belakang kamu kok caaaa. kalau ada apa-apa, text aku ya kapan pun pasti aku bales
+          pake nomor yang kemarin aku kirim di DM Instagram yaa caaa.
         </p>
         <p>
           yeaayyy, akhirnya beres juga sempro juga ya caaa. semangat nanti skripsinya, prouddd of youuuu pokonyaa caa.
-          . selamat ya caaaa. btw kalo bisa nanti kita wfc bareng hehe. semogaa kamuu sukaa bungaa nyaa yaa caaa
-          <p>Browniesss Tasyaaaaaa happyy terusss yaaaa ❤️💚.</p>
+          selamat ya caaaa. btw kalo bisa nanti kita wfc bareng hehe. semogaa kamuu sukaa bungaa nyaa yaa caaa
         </p>
+        <p>Browniesss Tasyaaaaaa happyy terusss yaaaa ❤️💚.</p>
       </div>
+
+      <section class="bonus-video" aria-label="Bonus clip lucu">
+        <div class="bonus-head">
+          <span class="bonus-title">Bukaa geraaa caaaa</span>
+          <button
+            id="toggleBonusBtn"
+            class="bonus-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="bonusWrap"
+          >
+            Buka clip
+          </button>
+        </div>
+
+        <div id="bonusWrap" class="bonus-collapse" aria-hidden="true">
+          <div class="bonus-inner">
+            <video
+              id="bonusVideo"
+              controls
+              playsinline
+              preload="metadata"
+              muted
+            >
+              <!-- Taruh video lucu pendek (H.264 + AAC) di ./assets/bonus.mp4 -->
+              <source src="./assets/bonus.mp4" type="video/mp4" />
+              Browser kamu belum mendukung pemutaran video.
+            </video>
+            <p class="bonus-caption">
+              kiw kiw ahem wawaw
+            </p>
+          </div>
+        </div>
+      </section>
 
       <footer class="letter-footer">
         <p>just knowing this reached you is enough. rest well, caaaaaa</p>
@@ -101,6 +134,10 @@
     const reasonWrap = document.getElementById("songReasonWrap");
     const toggleReasonBtn = document.getElementById("toggleReasonBtn");
     const hideReasonBtn = document.getElementById("hideReasonBtn");
+
+    const bonusVideo = document.getElementById("bonusVideo");
+    const bonusWrap = document.getElementById("bonusWrap");
+    const toggleBonusBtn = document.getElementById("toggleBonusBtn");
 
     let autoShownOnce = false;
     let manuallyHidden = false;
@@ -132,6 +169,7 @@
     btn.addEventListener("click", async () => {
       try {
         if (audio.paused) {
+          if (!bonusVideo.paused) bonusVideo.pause();
           await audio.play();
           setPlayingUI(true);
           if (!autoShownOnce && !manuallyHidden) {
@@ -159,10 +197,26 @@
     });
 
     audio.addEventListener("pause", () => {
-      player.classList.remove("is-playing");
-      btn.setAttribute("aria-pressed", "false");
-      btn.textContent = "▶ Putar Lagu";
-      statusText.textContent = "Dijeda";
+      setPlayingUI(false);
+    });
+
+    toggleBonusBtn.addEventListener("click", () => {
+      const isOpen = bonusWrap.classList.toggle("is-open");
+      bonusWrap.setAttribute("aria-hidden", String(!isOpen));
+      toggleBonusBtn.setAttribute("aria-expanded", String(isOpen));
+      toggleBonusBtn.textContent = isOpen ? "Tutup clip" : "Buka clip";
+
+      if (!isOpen && !bonusVideo.paused) {
+        bonusVideo.pause();
+      }
+    });
+
+    bonusVideo.addEventListener("play", () => {
+      if (!audio.paused) {
+        audio.pause();
+        setPlayingUI(false);
+        statusText.textContent = "Dijeda (video diputar)";
+      }
     });
   </script>
 </body>
